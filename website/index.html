@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anna Lira</title>
+  <meta name="description" content="Anna Lira: personal website.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #faf9f7;
+      --surface: #ffffff;
+      --text: #1f2328;
+      --muted: #5b616b;
+      --line: #e6e3de;
+      --accent: #2f5d62;     
+      --accent-soft: #e7efef;
+      --serif: "Source Serif 4", Georgia, serif;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ----- Top navigation ----- */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 0;
+    }
+    nav .mark { font-family: var(--serif); font-weight: 600; font-size: 20px; color: var(--text); text-decoration: none; }
+    nav ul { list-style: none; display: flex; gap: 28px; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
+    nav a:hover { color: var(--accent); }
+
+    /* ----- Hero ----- */
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      padding: 64px 0 72px;
+      border-bottom: 1px solid var(--line);
+    }
+    .photo {
+      flex-shrink: 0;
+      width: 168px;
+      height: 168px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-family: var(--serif);
+      font-size: 52px;
+      color: var(--accent);
+    }
+    .photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    h1 {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 44px;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    .headline { color: var(--muted); font-size: 19px; margin-top: 10px; }
+    .location { color: var(--muted); font-size: 15px; margin-top: 6px; }
+
+    /* ----- Sections ----- */
+    section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+    section:last-of-type { border-bottom: none; }
+
+    h2 {
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+    section p + p { margin-top: 16px; }
+
+
+    /* ----- Experience ----- */
+    .entry { padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .entry:last-child { border-bottom: none; }
+    .entry-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .entry h3 { font-size: 17px; font-weight: 600; line-height: 1.45; }
+    .entry .dates { color: var(--muted); font-size: 14px; white-space: nowrap; }
+    .entry .org { color: var(--muted); font-size: 15px; }
+    .entry p { margin-top: 8px; font-size: 16px; }
+
+    /* ----- Publications ----- */
+    .pubs { list-style: none; }
+    .pubs li { padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .pubs li:last-child { border-bottom: none; }
+    .pubs .title { font-weight: 600; line-height: 1.45; display: block; }
+    .pubs .venue { color: var(--muted); font-size: 15px; display: block; margin-top: 4px; }
+    .pubs a.link {
+      display: inline-block; margin-top: 8px; font-size: 14px; font-weight: 500;
+      color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-soft);
+    }
+    .pubs a.link:hover { border-color: var(--accent); }
+
+    /* ----- Teaching ----- */
+    .semester {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .semester:last-child { border-bottom: none; }
+    .semester h3 { font-size: 15px; font-weight: 600; color: var(--muted); line-height: 1.7; }
+    .courses { list-style: none; }
+    .courses li { line-height: 1.45; }
+    .courses li + li { margin-top: 12px; }
+    .courses .pt { display: block; color: var(--muted); font-size: 14px; margin-top: 2px; }
+
+    /* ----- Contact ----- */
+    .contact-list { list-style: none; margin-top: 8px; }
+    .contact-list li {
+      display: flex;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .contact-list li:last-child { border-bottom: none; }
+    .contact-list .label { width: 100px; flex-shrink: 0; color: var(--muted); font-size: 15px; }
+    .contact-list a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line); }
+    .contact-list a:hover { color: var(--accent); border-color: var(--accent); }
+
+    footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; }
+
+    /* ----- Small screens ----- */
+    @media (max-width: 600px) {
+      nav { flex-wrap: wrap; gap: 8px; }
+      nav ul { flex-wrap: wrap; gap: 4px 18px; }
+      .hero { flex-direction: column; align-items: flex-start; gap: 28px; padding: 40px 0 56px; }
+      .photo { width: 132px; height: 132px; font-size: 42px; }
+      h1 { font-size: 36px; }
+      section { padding: 48px 0; }
+      .semester { grid-template-columns: 1fr; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <nav>
+      <a class="mark" href="#">Anna Lira</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#teaching">Teaching</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- ===================== INTRO ===================== -->
+    <header class="hero">
+      <div class="photo">
+        <img src="/photo/Anna.jpg" alt="Anna Lira">
+      </div>
+      <div>
+        <h1>Anna Lira</h1>
+        <p class="headline">PhD Candidate in Computer Science</p>
+        <p class="location">Campina Grande - PB, Brazil</p>
+      </div>
+    </header>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section id="about">
+      <h2>About me</h2>
+      <p>
+        I am a Ph.D. student in Computer Science at the Federal University of Campina Grande,
+        the same institution where I earned my bachelor’s and master’s degrees in Computer Science.
+      </p>
+      <p>
+        I have a strong affinity for academic research, and my current focus is on web caching systems,
+        where I aim to explore strategies to improve the performance and efficiency of these types of systems.
+      </p>
+      <p>
+        I also teach in the Information Systems program at UNIFACISA, which has become one of the most
+        rewarding parts of my work: I love helping students turn theory into working systems.
+      </p>
+    </section>
+
+    <!-- ===================== EXPERIENCE ===================== -->
+    <section id="experience">
+      <h2>Professional experience</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Tech Lead</h3>
+          <span class="dates">Feb 2026 – Present</span>
+        </div>
+        <div class="org">NuFuturo · Full-time</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Adjunct Professor, Information Systems</h3>
+          <span class="dates">Aug 2025 – Present</span>
+        </div>
+        <div class="org">UNIFACISA · Campina Grande, Brazil</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Reliability Researcher</h3>
+          <span class="dates">Aug 2022 – Feb 2026</span>
+        </div>
+        <div class="org">VTEX Lab · Full-time</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Backend Developer, ePol</h3>
+          <span class="dates">Aug 2021 – Aug 2022</span>
+        </div>
+        <div class="org">Software Practices Laboratory (SPLab) · Campina Grande, Brazil</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Researcher, Performance Optimization of Large-Scale Systems</h3>
+          <span class="dates">Sep 2020 – Aug 2021</span>
+        </div>
+        <div class="org">Distributed Systems Laboratory (LSD) · Part-time · Campina Grande, Brazil</div>
+      </div>
+    </section>
+
+    <!-- ===================== PUBLICATIONS ===================== -->
+    <section id="publications">
+      <h2>Publications</h2>
+      <ul class="pubs">
+        <li>
+          <span class="title">No Clash on Cache: Observations from a Multi-tenant Ecommerce Platform</span>
+          <span class="venue">ACM/SPEC International Conference on Performance Engineering (ICPE), 2024</span>
+          <a class="link" href="https://doi.org/10.1145/3629526.3645039" target="_blank" rel="noopener">Read the paper →</a>
+        </li>
+        <li>
+          <span class="title" lang="pt-BR">Desafios na Gerência de Cache Web Multi-locatários</span>
+          <span class="venue">Anais Estendidos do Simpósio Brasileiro de Redes de Computadores e Sistemas Distribuídos (SBRC), 2024</span>
+          <a class="link" href="https://sol.sbc.org.br/index.php/sbrc_estendido/article/view/29985" target="_blank" rel="noopener">Read the paper →</a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===================== TEACHING ===================== -->
+    <section id="teaching">
+      <h2>Courses taught</h2>
+
+      <div class="semester">
+        <h3>2026.2</h3>
+        <ul class="courses">
+          <li>Integrative Project<span class="pt" lang="pt-BR">Projeto Integrador</span></li>
+          <li>Computer Network Interconnection<span class="pt" lang="pt-BR">Interconexão de Redes de Computadores</span></li>
+          <li>CI/CD Pipelines for Cloud Computing<span class="pt" lang="pt-BR">Elaborar um Pipeline CI/CD para Cloud Computing</span></li>
+        </ul>
+      </div>
+
+      <div class="semester">
+        <h3>2026.1</h3>
+        <ul class="courses">
+          <li>Integrative Project<span class="pt" lang="pt-BR">Projeto Integrador</span></li>
+          <li>Usability Assessment of Information Systems<span class="pt" lang="pt-BR">Elaborar um Relatório Crítico de SI quanto à Usabilidade</span></li>
+          <li>CI/CD Pipelines for Cloud Computing<span class="pt" lang="pt-BR">Elaborar um Pipeline CI/CD para Cloud Computing</span></li>
+          <li>Data Science Analytical Reporting<span class="pt" lang="pt-BR">Elaborar Relatório Analítico de Data Science</span></li>
+          <li>Simulating Operating System Resource Abstractions<span class="pt" lang="pt-BR">Desenvolver Simulador de Abstrações de Recursos de S.O.</span></li>
+          <li>Connecting Databases with Object-Oriented Programming<span class="pt" lang="pt-BR">Conectar Banco de Dados com P-O-O</span></li>
+        </ul>
+      </div>
+
+      <div class="semester">
+        <h3>2025.2</h3>
+        <ul class="courses">
+          <li>CI/CD Pipelines for Cloud Computing<span class="pt" lang="pt-BR">Elaborar um Pipeline CI/CD para Cloud Computing</span></li>
+          <li>Business Intelligence Project<span class="pt" lang="pt-BR">Elaborar Projeto de Business Intelligence</span></li>
+          <li>Software Testing and Validation Planning<span class="pt" lang="pt-BR">Elaborar Plano de Testes e Validação de um Software</span></li>
+          <li>Evaluating IT Use Across Information Flow Stages<span class="pt" lang="pt-BR">Elaborar Documento Avaliativo de Uso de TI em Etapas de Fluxo de Informação</span></li>
+          <li>Simulating Operating System Resource Abstractions<span class="pt" lang="pt-BR">Desenvolver Simulador de Abstrações de Recursos de S.O.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>I'm always happy to talk. The best way to reach me is by email.</p>
+      <ul class="contact-list">
+        <li>
+          <span class="label">Email</span>
+          <a href="mailto:anna.lira@copin.ufcg.edu.br">anna.lira@copin.ufcg.edu.br</a>
+        </li>
+        <li>
+          <span class="label">LinkedIn</span>
+          <a href="https://www.linkedin.com/in/anna-lira/" target="_blank" rel="noopener">linkedin.com/in/anna-lira</a>
+        </li>
+        <li>
+          <span class="label">GitHub</span>
+          <a href="https://github.com/annabeatrizlucena" target="_blank" rel="noopener">github.com/annabeatrizlucena</a>
+        </li>
+        <li>
+          <span class="label">Lattes</span>
+          <a href="https://busca-cv-lattes.cnpq.br/curriculo/9315775432767228" target="_blank" rel="noopener">Lattes CV</a>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      © <span id="year">2026</span> Anna Lira
+    </footer>
+
+  </div>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
